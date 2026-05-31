@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>موسيقاتي</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- زر تبديل اللغة وإمكانية الوصول -->
+  <div class="top-bar" role="banner">
+    <div class="top-bar-inner">
+      <div class="accessibility-btns" role="toolbar" aria-label="أدوات إمكانية الوصول">
+        <button onclick="increaseFontSize()" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+        <button onclick="decreaseFontSize()" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+        <button onclick="toggleContrast()" aria-label="تباين عالي" title="تباين عالي">◑</button>
+      </div>
+      <button class="lang-btn" onclick="toggleLang()" aria-label="تغيير اللغة">
+        <span id="langLabel">EN</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="navbar" role="navigation" aria-label="القائمة الرئيسية">
+    <div class="nav-container">
+      <div class="logo" role="img" aria-label="موسيقاتي">🎵 <span id="logoText">موسيقاتي</span> <span class="logo-en">MOSIQATI</span></div>
+      <ul class="nav-links" id="navLinks" role="menubar">
+        <li role="none"><a href="#home" role="menuitem" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+        <li role="none"><a href="#instruments" role="menuitem" data-ar="الآلات" data-en="Instruments">الآلات</a></li>
+        <li role="none"><a href="#offers" role="menuitem" data-ar="العروض" data-en="Offers">العروض</a></li>
+        <li role="none"><a href="#contact" role="menuitem" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+      </ul>
+      <div class="nav-icons">
+        <button class="cart-btn" onclick="toggleCart()" aria-label="سلة التسوق">
+          🛒 <span id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="hamburger" onclick="toggleMenu()" aria-label="القائمة" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <section class="hero" id="home" aria-label="الصفحة الرئيسية">
+      <div class="hero-content">
+        <p class="hero-sub" data-ar="متجر الآلات الموسيقية الأول في الأردن" data-en="Jordan's #1 Music Store">متجر الآلات الموسيقية الأول في الأردن</p>
+        <h1 data-ar="عزف شغفك مع موسيقاتي" data-en="Play Your Passion with Mosiqati">عزف شغفك<br/>مع <span>موسيقاتي</span></h1>
+        <p class="hero-desc" data-ar="أفضل الآلات الموسيقية بجودة عالية وأسعار منافسة" data-en="Best musical instruments with high quality and competitive prices">أفضل الآلات الموسيقية بجودة عالية وأسعار منافسة</p>
+        <div class="hero-btns">
+          <a href="#instruments" class="btn-primary" data-ar="تسوق الآن" data-en="Shop Now">تسوق الآن</a>
+          <a href="#instruments" class="btn-secondary" data-ar="استكشف المتجر" data-en="Explore Store">استكشف المتجر</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="images/hero.jpeg" alt="موسيقاتي - متجر الآلات الموسيقية"/>
+      </div>
+    </section>
+
+    <section class="instruments" id="instruments" aria-label="الآلات الموسيقية">
+      <h2 class="section-title" data-ar="الآلات الموسيقية" data-en="Musical Instruments">الآلات الموسيقية</h2>
+      <div class="instruments-grid" role="list">
+
+        <article class="instrument-card" role="listitem" aria-label="طبول">
+          <div class="card-img-wrap">
+            <img src="images/drums.jpeg" alt="طبول - Drums"/>
+            <button class="play-btn" onclick="playSound('images/drums.mp3', this)" aria-label="استمع لصوت الطبول">▶ <span data-ar="استمع" data-en="Listen">استمع</span></button>
+          </div>
+          <div class="card-info">
+            <h3 data-ar="طبول" data-en="Drums">طبول</h3>
+            <p class="en-name">DRUMS</p>
+            <p class="instrument-desc" data-ar="طقم طبول احترافي مناسب لجميع المستويات، مصنوع من أجود الخامات مع صوت قوي وواضح." data-en="Professional drum kit suitable for all levels, made from premium materials with powerful clear sound.">طقم طبول احترافي مناسب لجميع المستويات، مصنوع من أجود الخامات مع صوت قوي وواضح.</p>
+            <div class="card-price">
+              <span class="price" aria-label="السعر 250 دينار">٢٥٠ <span data-ar="دينار" data-en="JD">دينار</span></span>
+              <button class="add-cart" onclick="addToCart('طبول', 'Drums', 250)" data-ar="+ أضف للسلة" data-en="+ Add to Cart">+ أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="instrument-card" role="listitem" aria-label="تشيلو">
+          <div class="card-img-wrap">
+            <img src="images/cello.jpeg" alt="تشيلو - Cello"/>
+            <button class="play-btn" onclick="playSound('images/violin.mp3', this)" aria-label="استمع لصوت التشيلو">▶ <span data-ar="استمع" data-en="Listen">استمع</span></button>
+          </div>
+          <div class="card-info">
+            <h3 data-ar="تشيلو" data-en="Cello">تشيلو</h3>
+            <p class="en-name">CELLO</p>
+            <p class="instrument-desc" data-ar="تشيلو كلاسيكي بصوت دافئ وعميق، مثالي للمبتدئين والمحترفين، يأتي مع الحقيبة والقوس." data-en="Classic cello with warm deep sound, ideal for beginners and professionals, comes with case and bow.">تشيلو كلاسيكي بصوت دافئ وعميق، مثالي للمبتدئين والمحترفين، يأتي مع الحقيبة والقوس.</p>
+            <div class="card-price">
+              <span class="price" aria-label="السعر 380 دينار">٣٨٠ <span data-ar="دينار" data-en="JD">دينار</span></span>
+              <button class="add-cart" onclick="addToCart('تشيلو', 'Cello', 380)" data-ar="+ أضف للسلة" data-en="+ Add to Cart">+ أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="instrument-card" role="listitem" aria-label="عود">
+          <div class="card-img-wrap">
+            <img src="images/oud.jpeg" alt="عود - Oud"/>
+            <button class="play-btn" onclick="playSound('images/oud.mp3', this)" aria-label="استمع لصوت العود">▶ <span data-ar="استمع" data-en="Listen">استمع</span></button>
+          </div>
+          <div class="card-info">
+            <h3 data-ar="عود" data-en="Oud">عود</h3>
+            <p class="en-name">OUD</p>
+            <p class="instrument-desc" data-ar="عود عربي أصيل مصنوع يدوياً من خشب الورد والأرز، بصوت غني يعكس أصالة الموسيقى العربية." data-en="Authentic Arabic oud handcrafted from rosewood and cedar, with rich sound reflecting Arabic music heritage.">عود عربي أصيل مصنوع يدوياً من خشب الورد والأرز، بصوت غني يعكس أصالة الموسيقى العربية.</p>
+            <div class="card-price">
+              <span class="price" aria-label="السعر 320 دينار">٣٢٠ <span data-ar="دينار" data-en="JD">دينار</span></span>
+              <button class="add-cart" onclick="addToCart('عود', 'Oud', 320)" data-ar="+ أضف للسلة" data-en="+ Add to Cart">+ أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="instrument-card" role="listitem" aria-label="ترومبيت">
+          <div class="card-img-wrap">
+            <img src="images/trumpet.jpeg" alt="ترومبيت - Trumpet"/>
+            <button class="play-btn" onclick="playSound('images/trumpet.mp3', this)" aria-label="استمع لصوت الترومبيت">▶ <span data-ar="استمع" data-en="Listen">استمع</span></button>
+          </div>
+          <div class="card-info">
+            <h3 data-ar="ترومبيت" data-en="Trumpet">ترومبيت</h3>
+            <p class="en-name">TRUMPET</p>
+            <p class="instrument-desc" data-ar="ترومبيت نحاسي احترافي بصوت نقي ومشرق، مناسب للجاز والموسيقى الكلاسيكية، سهل العزف." data-en="Professional brass trumpet with pure bright sound, suitable for jazz and classical music, easy to play.">ترومبيت نحاسي احترافي بصوت نقي ومشرق، مناسب للجاز والموسيقى الكلاسيكية، سهل العزف.</p>
+            <div class="card-price">
+              <span class="price" aria-label="السعر 180 دينار">١٨٠ <span data-ar="دينار" data-en="JD">دينار</span></span>
+              <button class="add-cart" onclick="addToCart('ترومبيت', 'Trumpet', 180)" data-ar="+ أضف للسلة" data-en="+ Add to Cart">+ أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="instrument-card" role="listitem" aria-label="ساكسفون">
+          <div class="card-img-wrap">
+            <img src="images/saxophone.jpeg" alt="ساكسفون - Saxophone"/>
+            <button class="play-btn" onclick="playSound('images/saxophone.mp3', this)" aria-label="استمع لصوت الساكسفون">▶ <span data-ar="استمع" data-en="Listen">استمع</span></button>
+          </div>
+          <div class="card-info">
+            <h3 data-ar="ساكسفون" data-en="Saxophone">ساكسفون</h3>
+            <p class="en-name">SAXOPHONE</p>
+            <p class="instrument-desc" data-ar="ساكسفون ألتو ذهبي اللون بصوت دافئ وحنون، مثالي للجاز والبلوز، يأتي مع الحقيبة والقصبة." data-en="Gold alto saxophone with warm soulful sound, perfect for jazz and blues, comes with case and reed.">ساكسفون ألتو ذهبي اللون بصوت دافئ وحنون، مثالي للجاز والبلوز، يأتي مع الحقيبة والقصبة.</p>
+            <div class="card-price">
+              <span class="price" aria-label="السعر 290 دينار">٢٩٠ <span data-ar="دينار" data-en="JD">دينار</span></span>
+              <button class="add-cart" onclick="addToCart('ساكسفون', 'Saxophone', 290)" data-ar="+ أضف للسلة" data-en="+ Add to Cart">+ أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="instrument-card" role="listitem" aria-label="بيانو">
+          <div class="card-img-wrap">
+            <img src="images/piano.jpeg" alt="بيانو - Piano"/>
+            <button class="play-btn" onclick="playSound('images/piano.mp3', this)" aria-label="استمع لصوت البيانو">▶ <span data-ar="استمع" data-en="Listen">استمع</span></button>
+          </div>
+          <div class="card-info">
+            <h3 data-ar="بيانو" data-en="Piano">بيانو</h3>
+            <p class="en-name">PIANO</p>
+            <p class="instrument-desc" data-ar="بيانو كلاسيكي فاخر بـ 88 مفتاح، صوت أوتوماتيكي ديناميكي، مثالي للمنازل والاستوديوهات." data-en="Luxury classic piano with 88 keys, dynamic automatic sound, ideal for homes and studios.">بيانو كلاسيكي فاخر بـ 88 مفتاح، صوت أوتوماتيكي ديناميكي، مثالي للمنازل والاستوديوهات.</p>
+            <div class="card-price">
+              <span class="price" aria-label="السعر 850 دينار">٨٥٠ <span data-ar="دينار" data-en="JD">دينار</span></span>
+              <button class="add-cart" onclick="addToCart('بيانو', 'Piano', 850)" data-ar="+ أضف للسلة" data-en="+ Add to Cart">+ أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="features" aria-label="مميزات المتجر">
+      <div class="feature"><div class="feature-icon" aria-hidden="true">🛡️</div><h4 data-ar="ضمان الجودة" data-en="Quality Guarantee">ضمان الجودة</h4><p data-ar="منتجات أصلية 100%" data-en="100% Original Products">منتجات أصلية 100%</p></div>
+      <div class="feature"><div class="feature-icon" aria-hidden="true">🚚</div><h4 data-ar="شحن سريع" data-en="Fast Shipping">شحن سريع</h4><p data-ar="لكافة محافظات الأردن" data-en="All over Jordan">لكافة محافظات الأردن</p></div>
+      <div class="feature"><div class="feature-icon" aria-hidden="true">🎧</div><h4 data-ar="دعم فني" data-en="Technical Support">دعم فني</h4><p data-ar="خدمة عملاء متميزة" data-en="Premium customer service">خدمة عملاء متميزة</p></div>
+      <div class="feature"><div class="feature-icon" aria-hidden="true">💳</div><h4 data-ar="دفع آمن" data-en="Secure Payment">دفع آمن</h4><p data-ar="خيارات دفع متعددة" data-en="Multiple payment options">خيارات دفع متعددة</p></div>
+    </section>
+
+    <section class="offers" id="offers" aria-label="العروض الخاصة">
+      <h2 class="section-title" data-ar="العروض الخاصة" data-en="Special Offers">العروض الخاصة</h2>
+      <div class="offers-grid">
+        <div class="offer-card" role="article">
+          <div class="offer-badge" data-ar="خصم 20%" data-en="20% OFF">خصم 20%</div>
+          <div class="offer-img" aria-hidden="true">🥁</div>
+          <h3 data-ar="طبول" data-en="Drums">طبول</h3>
+          <p class="offer-old-price" aria-label="السعر القديم"><del>٣١٢ <span data-ar="دينار" data-en="JD">دينار</span></del></p>
+          <p class="offer-new-price" aria-label="السعر الجديد">٢٥٠ <span data-ar="دينار" data-en="JD">دينار</span></p>
+          <button class="btn-primary" onclick="addToCart('طبول', 'Drums', 250)" data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+        </div>
+        <div class="offer-card" role="article">
+          <div class="offer-badge" data-ar="خصم 15%" data-en="15% OFF">خصم 15%</div>
+          <div class="offer-img" aria-hidden="true">🪕</div>
+          <h3 data-ar="عود" data-en="Oud">عود</h3>
+          <p class="offer-old-price" aria-label="السعر القديم"><del>٣٧٦ <span data-ar="دينار" data-en="JD">دينار</span></del></p>
+          <p class="offer-new-price" aria-label="السعر الجديد">٣٢٠ <span data-ar="دينار" data-en="JD">دينار</span></p>
+          <button class="btn-primary" onclick="addToCart('عود', 'Oud', 320)" data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+        </div>
+        <div class="offer-card" role="article">
+          <div class="offer-badge" data-ar="خصم 30%" data-en="30% OFF">خصم 30%</div>
+          <div class="offer-img" aria-hidden="true">🎷</div>
+          <h3 data-ar="ساكسفون" data-en="Saxophone">ساكسفون</h3>
+          <p class="offer-old-price" aria-label="السعر القديم"><del>٤١٤ <span data-ar="دينار" data-en="JD">دينار</span></del></p>
+          <p class="offer-new-price" aria-label="السعر الجديد">٢٩٠ <span data-ar="دينار" data-en="JD">دينار</span></p>
+          <button class="btn-primary" onclick="addToCart('ساكسفون', 'Saxophone', 290)" data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- سلة التسوق -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()" role="presentation"></div>
+  <div class="cart-sidebar" id="cartSidebar" role="dialog" aria-label="سلة التسوق" aria-modal="true">
+    <div class="cart-header">
+      <h3 data-ar="🛒 سلة التسوق" data-en="🛒 Shopping Cart">🛒 سلة التسوق</h3>
+      <button onclick="toggleCart()" class="close-cart" aria-label="إغلاق السلة">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems" aria-live="polite">
+      <p class="empty-cart">سلتك فارغة 🎵</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span data-ar="المجموع:" data-en="Total:">المجموع:</span>
+        <span id="cartTotal">0</span>
+        <span data-ar="دينار" data-en="JD">دينار</span>
+      </div>
+      <button class="btn-primary" style="width:100%; margin-bottom:10px" onclick="checkout()" data-ar="إتمام الشراء" data-en="Checkout">إتمام الشراء</button>
+      <button class="btn-secondary" style="width:100%" onclick="clearCart()" data-ar="إفراغ السلة" data-en="Clear Cart">إفراغ السلة</button>
+    </div>
+  </div>
+
+  <!-- نافذة إتمام الشراء -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="إتمام الشراء" style="display:none">
+    <div class="modal">
+      <button class="close-cart" onclick="closeModal()" aria-label="إغلاق">✕</button>
+      <h2 data-ar="إتمام الشراء" data-en="Checkout">إتمام الشراء</h2>
+      <form onsubmit="confirmOrder(event)" novalidate>
+        <label for="fullname" data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</label>
+        <input id="fullname" type="text" placeholder="أدخل اسمك الكامل" required aria-required="true"/>
+        <label for="phone" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label>
+        <input id="phone" type="tel" placeholder="07XXXXXXXX" required aria-required="true"/>
+        <label for="address" data-ar="العنوان" data-en="Address">العنوان</label>
+        <input id="address" type="text" placeholder="المدينة، الشارع" required aria-required="true"/>
+        <label for="paymethod" data-ar="طريقة الدفع" data-en="Payment Method">طريقة الدفع</label>
+        <select id="paymethod" aria-required="true">
+          <option value="cash" data-ar="الدفع عند الاستلام" data-en="Cash on Delivery">الدفع عند الاستلام</option>
+          <option value="card" data-ar="بطاقة ائتمان" data-en="Credit Card">بطاقة ائتمان</option>
+          <option value="transfer" data-ar="تحويل بنكي" data-en="Bank Transfer">تحويل بنكي</option>
+        </select>
+        <div class="modal-total">
+          <span data-ar="المجموع الكلي:" data-en="Grand Total:">المجموع الكلي:</span>
+          <strong id="modalTotal">0</strong>
+          <span data-ar="دينار" data-en="JD">دينار</span>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%" data-ar="تأكيد الطلب" data-en="Confirm Order">تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+
+  <section class="contact" id="contact" aria-label="تواصل معنا">
+    <h2 class="section-title" style="color:#fff" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>موسيقاتي</h3>
+        <p>📍 <span data-ar="عمان، الأردن" data-en="Amman, Jordan">عمان، الأردن</span></p>
+        <p>📞 00962-XX-XXXXXXX</p>
+        <p>✉️ info@musiqati.com</p>
+      </div>
+      <form class="contact-form" onsubmit="submitForm(event)" novalidate>
+        <label for="cname" data-ar="الاسم" data-en="Name">الاسم</label>
+        <input id="cname" type="text" placeholder="اسمك الكريم" required aria-required="true"/>
+        <label for="cemail" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+        <input id="cemail" type="email" placeholder="example@email.com" required aria-required="true"/>
+        <label for="cmsg" data-ar="الرسالة" data-en="Message">الرسالة</label>
+        <textarea id="cmsg" placeholder="رسالتك..." rows="4" required aria-required="true"></textarea>
+        <button type="submit" class="btn-primary" data-ar="إرسال" data-en="Send">إرسال</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer" role="contentinfo">
+    <p>© 2026 موسيقاتي | <span data-ar="جميع الحقوق محفوظة" data-en="All Rights Reserved">جميع الحقوق محفوظة</span></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
